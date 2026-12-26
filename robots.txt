@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nazevoip.github.io/salary-shown-jobs/sitemap.xml
