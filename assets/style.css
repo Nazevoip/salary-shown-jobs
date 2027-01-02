@@ -1,0 +1,107 @@
+/* Salary Shown. The look comes from pay envelopes: the security pattern that hides the amount,
+   the window that shows it, and a highlighter over the part that matters. */
+:root{color-scheme:light;--carbon:#2438b4;--deep:#141c5c;--tint:#e4e8fb;--mark:#e6fb3c;--soft:#525a8c;--line:#d3d9f5;--t:101%;
+--p1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3Cpath d='M0 6Q6-3 12 6T24 6M0 6Q6 15 12 6T24 6' fill='none' stroke='%23fff' stroke-opacity='.42' stroke-width='1.3'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--deep);font:16px/1.5 Archivo,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2{font-stretch:116%;font-weight:780;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:anywhere}
+h1{font-size:clamp(34px,4.4vw,54px)}h2{font-size:clamp(28px,3.4vw,42px)}h3{font-size:19px;font-weight:740;margin:30px 0 12px}
+a{color:var(--carbon);text-underline-offset:3px}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--deep);outline-offset:2px;box-shadow:0 0 0 2px #fff}
+.in{max-width:1240px;margin-inline:auto;padding-inline:clamp(16px,4vw,48px)}
+.say{margin-top:14px;max-width:62ch;color:var(--soft);font-size:17px}
+.note{margin-top:18px;color:var(--soft);font-size:15px}
+
+.nav{background:var(--carbon);color:#fff}
+.nav .in{display:flex;align-items:center;justify-content:space-between;gap:4px 24px;flex-wrap:wrap;padding-block:12px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:780;font-stretch:112%;font-size:20px;letter-spacing:-.01em;color:#fff;text-decoration:none}
+.brand img{display:block;width:38px;height:38px}
+.nav nav{display:flex;gap:4px 22px;align-items:center}
+.nav nav a{color:#fff;padding:10px 0;font-weight:550;text-decoration:none;white-space:nowrap}
+.nav nav a:hover,.nav nav a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.btn,.nav nav .btn{display:inline-block;background:var(--mark);color:var(--deep);border:0;border-radius:9px;padding:11px 18px;font-weight:700;text-decoration:none}
+.btn:hover,.nav nav .btn:hover{background:#fff;text-decoration:none}
+.nav :focus-visible,.mail :focus-visible,footer :focus-visible{outline-color:#fff;box-shadow:none}
+
+.env{background:var(--carbon) var(--p1);padding-block:clamp(18px,3.5vw,44px)}
+.win{background:#fff;border-radius:22px;box-shadow:inset 0 5px 12px -3px rgba(20,28,92,.5),inset 0 0 0 1.5px rgba(20,28,92,.28);padding:clamp(22px,3.4vw,44px) clamp(16px,3.4vw,48px) clamp(22px,3vw,36px)}
+.crumb{font-size:15px;margin-bottom:10px}
+.row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(20px,4vw,56px)}
+
+/* pay tool on the home page */
+.tool .say{max-width:38ch}
+.ask{margin-top:clamp(18px,2.4vw,30px);font-weight:600}
+.ask output{display:block;font-size:clamp(38px,4.6vw,58px);font-weight:800;font-stretch:116%;letter-spacing:-.03em;line-height:1.05;margin-top:2px}
+.ask p{margin-top:8px}
+.plot{align-self:end;padding-top:8px}
+#hist{display:flex;align-items:flex-end;height:clamp(150px,23vw,270px);gap:2px;background:linear-gradient(90deg,transparent var(--t),var(--mark) var(--t))}
+#hist i{flex:1;background:var(--carbon);border-radius:3px 3px 0 0;min-height:1px}#hist i.off{background:#aab4e6}
+#min{-webkit-appearance:none;appearance:none;display:block;width:calc(100% + 34px);margin:-17px -17px 0;height:34px;background:none;position:relative;z-index:1}
+#min::-webkit-slider-runnable-track{height:4px;background:linear-gradient(var(--deep),var(--deep)) center/calc(100% - 34px) 100% no-repeat}
+#min::-moz-range-track{height:4px;background:linear-gradient(var(--deep),var(--deep)) center/calc(100% - 34px) 100% no-repeat}
+#min::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-15px;border-radius:50%;background:var(--mark);border:4px solid var(--deep);cursor:grab}
+#min::-moz-range-thumb{width:34px;height:34px;box-sizing:border-box;border-radius:50%;background:var(--mark);border:4px solid var(--deep);cursor:grab}
+.axis{position:relative;height:24px;font-size:14px;color:var(--soft)}
+.axis span{position:absolute;transform:translateX(-50%)}.axis span:last-child{transform:translateX(-100%)}
+.head{margin-top:22px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:clamp(18px,2.4vw,28px);padding-bottom:16px}
+.tools button,.chips a{border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:9px 11px;min-height:44px;font-weight:600;font-size:15px}
+.tools button:hover,.chips a:hover{border-color:var(--carbon)}
+.tools button[aria-pressed=true]{background:var(--carbon);border-color:var(--carbon);color:#fff}
+.tools label{margin-left:auto;display:flex;align-items:center;gap:8px;color:var(--soft)}
+select{height:44px;font-size:16px;border:1.5px solid var(--line);border-radius:9px;background:#fff;padding:0 10px;color:var(--deep);font-weight:600}
+.ghost{margin-top:18px;background:#fff;border:2px solid var(--carbon);color:var(--carbon);border-radius:9px;padding:11px 18px;font-weight:700}.ghost:hover{background:var(--tint)}
+.none{padding:30px 0;border-top:1px solid var(--line);font-size:18px}
+[hidden]{display:none!important}
+
+/* a job: title on the left, its pay range on one shared scale on the right */
+.job{position:relative;border-top:1px solid var(--line)}
+.job>div:first-child{padding-block:13px}
+.job b{font-weight:680;font-size:17px;line-height:1.25;display:block;text-wrap:pretty;overflow-wrap:anywhere}
+.job b a{color:inherit;text-decoration:none}.job b a::after{content:"";position:absolute;inset:0;z-index:1}
+.job:hover b a{text-decoration:underline}
+.job small{font-size:14.5px;color:var(--soft);display:block;margin-top:2px}.job small a{position:relative;z-index:2;color:inherit}
+.track{position:relative;min-height:66px;background:linear-gradient(90deg,transparent var(--t),var(--mark) var(--t))}
+.track::before{content:"";position:absolute;inset:0 0 0 16.667%;background:linear-gradient(90deg,var(--deep) 1px,transparent 1px) 0 0/33.333% 100%;opacity:.1}
+.track i{position:absolute;top:calc(50% + 6px);height:11px;border-radius:6px;background:var(--carbon);min-width:11px;left:min(var(--l),calc(100% - 11px));width:calc(var(--r) - var(--l))}
+.track em{position:absolute;top:calc(50% - 22px);font-style:normal;font-weight:720;white-space:nowrap;font-size:17px;left:var(--l)}
+.track em.r{left:auto;right:calc(100% - var(--r))}
+.track.na{background:none}.track.na::before{content:none}.track.na em{top:calc(50% - 13px);left:0}
+
+/* pay by role or company: middle half of the postings and the median */
+.band{background:var(--tint);padding-block:clamp(36px,5vw,72px)}
+.pay{margin-top:22px}
+.pay .row{align-items:center;border-top:1px solid #c5cdf0}.pay .row.head{border:0;margin:0}
+.pay .row b{font-weight:640;font-size:17px}.pay .row b a{color:inherit}.pay .row small{color:var(--soft);font-size:14.5px;margin-left:5px}
+.pay .row>div:first-child{padding-block:8px}
+.pay .track{min-height:46px;background:linear-gradient(90deg,transparent var(--t),#fff var(--t))}
+.pay .track i{top:calc(50% - 7px);height:14px;border-radius:7px;background:#8f9ce4}
+.pay .track u{position:absolute;top:9px;bottom:9px;width:4px;margin-left:-2px;border-radius:2px;background:var(--deep)}
+.pay .track em{top:calc(50% - 12px);left:calc(var(--r) + 10px);font-size:16px}.pay .track em.r{left:auto;right:calc(100% - var(--l) + 10px)}
+.win .pay .row{border-color:var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips a{text-decoration:none;color:var(--deep);display:inline-flex;align-items:center;gap:7px}.chips a span{color:var(--soft);font-weight:500}
+.win .chips{margin-top:20px}
+.tbl{overflow-x:auto;margin-top:22px}
+table{border-collapse:collapse;width:100%}
+th{text-align:left;color:var(--soft);font-weight:600;font-size:15px;padding:8px 14px 8px 0;vertical-align:bottom}
+td{padding:11px 14px 11px 0;border-top:1px solid var(--line)}td:first-child{font-weight:640;overflow-wrap:anywhere}
+th+th,td+td{text-align:right;white-space:nowrap}
+td mark{background:linear-gradient(var(--mark),var(--mark)) 0 55%/100% 84% no-repeat;color:inherit;padding:0 .3em;font-weight:700}
+
+.mail{color:#fff;background:var(--carbon);overflow:hidden}
+.mail .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px clamp(24px,5vw,72px);align-items:center;padding-block:clamp(32px,4vw,56px)}
+.mail p{margin:14px 0 22px;font-size:18px;max-width:40ch}.mail svg{width:100%;height:auto;display:block}
+main:has(>.env:last-child)+.mail{border-top:1px solid rgba(255,255,255,.35)}
+footer{background:var(--deep);color:#d5dbfa;font-size:15px;padding-block:28px}footer a{color:#fff}footer p{max-width:82ch}footer p+p{margin-top:10px}
+
+@media(max-width:760px){
+.row{grid-template-columns:minmax(0,1fr)}.plot{margin-top:18px}.row.head{display:none}
+.job>div:first-child{padding-bottom:2px}.job .track{min-height:60px}.job .track.na{min-height:40px}.job .track.na em{top:6px}
+.pay .row>div:first-child{padding-bottom:0}
+.mail .in{grid-template-columns:minmax(0,1fr)}.tools label{margin-left:0}
+.nav .in{justify-content:flex-start;gap:4px 18px}.nav nav{display:contents}.brand{margin-right:auto}.nav nav a{order:2}.nav nav .btn{order:1;padding:9px 13px}
+.pay .row small{display:block;margin:0}.win .chips{margin-bottom:16px}
+td,th{padding-right:8px}table{font-size:15px}}
+@media(prefers-reduced-motion:no-preference){#hist i,.btn,.tools button,.chips a{transition:background .15s,border-color .15s}}
